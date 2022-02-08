@@ -82,6 +82,20 @@ resourceBuilder.addBlocks(BlockType.LOG, BlockType.WOOD, BlockType.PLANKS, Block
 
 ```
 
+If you want all your resources to be in the same ItemGroup (i.e. same Creative Tab), the ResourceFactory can be used to supply your ItemGroup:
+
+```java
+private static final ItemGroup ITEM_GROUP = FabricItemGroupBuilder.build(
+        new Identifier("mymodid", "general"),
+        // Second parameter is any full item name to use as the creative tab icon
+        ResourceFactory.fetchItemGroupSupplierFromBlock("mymodid, "oak_sapling")  
+);
+
+...
+
+ResourceBuilder resourceBuilder = ResourceFactory.create("mymodid", "default_name", ITEM_GROUP);
+```
+
 And then the magical part, generating those resources:
 
 ```java
