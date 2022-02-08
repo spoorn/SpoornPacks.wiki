@@ -6,4 +6,4 @@
 The goal of this mod is to simplify resource creation (i.e. blocks, items, structures, features, etc.) as much as possible for the majority of use cases, while being extensible to more complex ones.
 
 
-To get started with development, check out the Getting Started page.
+To get started with development, check out the [Getting Started](https://github.com/spoorn/SpoornPacks/wiki/Getting-Started) page.
