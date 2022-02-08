@@ -2,9 +2,9 @@
 
 This page will document all the relevant basic parts of SpoornPacks to help you get started on using the Java APIs. 
 
-### Prerequisites
+### Gradle Setup
 
-Add this to your **build.gradle**'s repositories block:
+Add this to your `build.gradle`'s repositories block:
 
 ```
 repositories {
@@ -21,7 +21,6 @@ and add SpoornPacks in the dependency block:
 
 ```
 dependencies {
-
 
     modImplementation 'com.github.spoorn:SpoornPacks:<version>'
 }
