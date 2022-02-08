@@ -81,6 +81,6 @@ Optional<Block> planksBlock = resource.getBlock(BlockType.PLANKS, "default_name"
 
 That's it!  That's all you need if you just want to add Blocks or Items to the game.  If you want to understand more on specific parts of the resource generation pipeline - such as where the resource files are and how they are generated - you can continue browsing through other pages on the right.
 
-For specific examples on certain Block or Item types, see the subsection on the right.
+For specific examples on certain Block or Item types, see the other sections on the right as well.
 
 This is still a WIP mod.  If there are certain blocks that you would like an API for, or other features that would help make your modding easier, please let me know by submitting a new [Issue](https://github.com/spoorn/SpoornPacks/issues/new/choose) or upvoting any existing ones, or create the pull request yourself!  If you find any bugs, please do the same.
