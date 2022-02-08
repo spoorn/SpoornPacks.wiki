@@ -2,6 +2,34 @@
 
 This page will document all the relevant basic parts of SpoornPacks to help you get started on using the Java APIs. 
 
+### Prerequisites
+
+Add this to your **build.gradle**'s repositories block:
+
+```
+repositories {
+
+    // Using Jitpack
+    maven {
+        url "https://jitpack.io"
+        content { includeGroup "com.github.spoorn" }
+    }
+}
+```
+
+and add SpoornPacks in the dependency block:
+
+```
+dependencies {
+
+
+    modImplementation 'com.github.spoorn:SpoornPacks:<version>'
+}
+```
+
+The **version** should be one of the versions on the [Releases page](https://github.com/spoorn/SpoornPacks/releases)
+
+
 ## Interfaces
 
 There are 3 interfaces you will be working with:
