@@ -2,8 +2,6 @@
 
 This page will document all the relevant basic parts of SpoornPacks to help you get started on using the Java APIs.
 
-Note: The basic setup will generate resources on the basis of a **namespace** and **name**, meaning if you generate certain blocks under a particular namespace and name, it will base the recipes, tags, models, etc. on the standard variant of the same.  For example, if you generate a Crafting Table with resource namespace "mymodid" and name "acacia", the recipe generated for the crafting table will use "mymodid:acacia_planks" for crafting "mymodid:acacia_crafting_table".  More customizable APIs for fine tuning these values are in development
-
 ### Gradle Setup
 
 Add this to your `build.gradle`'s repositories block:
@@ -103,6 +101,8 @@ And then the magical part, generating those resources:
 ```java
 Resource resource = RESOURCE_GENERATOR.generate(resourceBuilder);
 ```
+
+**Note**: The basic setup will generate resources on the basis of a **namespace** and **name**, meaning if you generate certain blocks under a particular namespace and name, it will base the recipes, tags, models, etc. on the standard variant of the same.  For example, if you generate a Crafting Table with resource namespace "mymodid" and name "acacia", the recipe generated for the crafting table will use "mymodid:acacia_planks" for crafting "mymodid:acacia_crafting_table".  More customizable APIs for fine tuning these values are in development
 
 ### Resource
 
