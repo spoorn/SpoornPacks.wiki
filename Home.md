@@ -7,3 +7,5 @@ The goal of this mod is to simplify resource creation (i.e. blocks, items, struc
 
 
 To get started with development, check out the [Getting Started](https://github.com/spoorn/SpoornPacks/wiki/Getting-Started) page.
+
+Please note, this is very much a Work-In-Progress still and some features may be missing for your use case.  If so, please submit an issue or a pull request and I'll get that added in the incoming releases.
