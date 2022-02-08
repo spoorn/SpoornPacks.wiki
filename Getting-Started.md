@@ -101,6 +101,44 @@ Optional<Item> logItem = resource.getItem(ItemType.LOG, "default_name");
 Optional<Block> planksBlock = resource.getBlock(BlockType.PLANKS, "default_name");
 ```
 
+## Lang and Textures
+
+Now, all you need to do is provide the Lang translation file and Texture images for your resources.  Both are at their standard locations.
+
+Lang file is at `src/main/resources/assets/<modid>/lang/en_us.json` (or other Locales)
+
+Texture images are at `src/main/resources/assets/<modid>/textures/<block|item|entity/boat|etc.>`
+
+You can check the vanilla code for specific directories for either, or examples of the lang file.  The specific subcategories on the right will also detail exactly what needs to be done for different resource types.
+
+Example lang file from my own [mod](https://www.curseforge.com/minecraft/mc-mods/pink):
+
+```json
+{
+  "biome.spoornpink.kiko_forest" : "Kiko Forest",
+  "block.spoornpink.pink_blossom_log" : "Pink Blossom Log",
+  "block.spoornpink.stripped_pink_blossom_log" : "Stripped Pink Blossom Log",
+  "block.spoornpink.pink_blossom_wood" : "Pink Blossom Wood",
+  "block.spoornpink.stripped_pink_blossom_wood" : "Stripped Pink Blossom Wood",
+  "block.spoornpink.pink_blossom_pressure_plate" : "Pink Blossom Pressure Plate",
+  "block.spoornpink.pink_blossom_button" : "Pink Blossom Button",
+  "block.spoornpink.pink_blossom_leaves" : "Pink Blossom Leaves",
+  "block.spoornpink.pink_blossom_sapling" : "Pink Blossom Sapling",
+  "block.spoornpink.potted_pink_blossom_sapling" : "Potted Pink Blossom Sapling",
+  "block.spoornpink.pink_blossom_planks" : "Pink Blossom Planks",
+  "block.spoornpink.pink_blossom_slab" : "Pink Blossom Slab",
+  "block.spoornpink.pink_blossom_stairs" : "Pink Blossom Stairs",
+  "block.spoornpink.pink_blossom_door" : "Pink Blossom Door",
+  "block.spoornpink.pink_blossom_fence" : "Pink Blossom Fence",
+  "block.spoornpink.pink_blossom_fence_gate" : "Pink Blossom Fence Gate",
+  "block.spoornpink.pink_blossom_trapdoor" : "Pink Blossom Trapdoor",
+  "block.spoornpink.dark_pink_blossom_leaves" : "Dark Pink Blossom Leaves",
+  "item.spoornpink.pink_blossom_boat" : "Pink Blossom Boat",
+  "block.spoornpink.pink_blossom_crafting_table" : "Pink Blossom Crafting Table",
+  "itemGroup.spoornpink.general" : "Cute is Pink"
+}
+```
+
 
 ## Conclusion
 
