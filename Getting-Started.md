@@ -8,7 +8,6 @@ Add this to your `build.gradle`'s repositories block:
 
 ```
 repositories {
-
     // Using Jitpack
     maven {
         url "https://jitpack.io"
@@ -21,7 +20,6 @@ and add SpoornPacks in the dependency block:
 
 ```
 dependencies {
-
     modImplementation 'com.github.spoorn:SpoornPacks:<version>'
 }
 ```
