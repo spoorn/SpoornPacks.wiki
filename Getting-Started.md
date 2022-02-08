@@ -1,1 +1,86 @@
-T
+## Overview
+
+This page will document all the relevant basic parts of SpoornPacks to help you get started on using the Java APIs. 
+
+## Interfaces
+
+There are 3 interfaces you will be working with:
+
+1. ResourceGenerator
+2. ResourceBuilder
+3. Resource
+
+### ResourceGenerator
+
+This is a short Factory interface that takes in a **ResourceBuilder**, and outputs a **Resource**.  Each ResourceGenerator is tied to a single **namespace** or the **ModId**.  In most cases, you should only need one ResourceGenerator which you could statically initialize.
+
+A ResourceGenerator is created via the SpoornPacksRegistry factory:
+
+```java
+private static ResourceGenerator RESOURCE_GENERATOR = SpoornPacksRegistry.registerResource("mymodid");
+```
+
+and uses a ResourceBuilder to generate a Resource:
+
+```java
+ResourceBuilder resourceBuilder = ...
+Resource resource = RESOURCE_GENERATOR.generate(resourceBuilder);
+```
+
+
+### ResourceBuilder
+
+The ResourceBuilder is how you add resources you want to generate, such as various Blocks and Items.  For the most part, APIs in ResourceBuilder will take in a **Type** (**BlockType** or **ItemType**) enum that helps the resource generator with generating the necessary files (e.g. BlockType.LOG, BlockType.PLANKS, ItemType.PLANKS, etc.).  Every block also needs a **name**, or **ID** that will be concatenated with the ResourceGenerator's namespace to create the resource's Identifier _(\<namespace\>:\<name + type\>)_ under the hood.  The name can be defined per API call as a parameter for granular control, or set during creation of the ResourceBuilder as a **_defaultName_** parameter.  A mod would typically have 1 or 2 ResourceBuilders per "name".
+
+ResourceBuilder is created using the ResourceFactory:
+
+```java
+ResourceBuilder resourceBuilder = ResourceFactory.create("mymodid", "default_name");
+```
+
+You can chain the various APIs for ResourceBuilder to add blocks, items, saplings, etc.
+
+```java
+// Add a bunch of block and item types with will use the set defaultName (e.g. "default_name_log", "default_name_planks")
+resourceBuilder.addBlocks(BlockType.LOG, BlockType.WOOD, BlockType.PLANKS, BlockType.FENCE, BlockType.FENCE_GATE,
+                            BlockType.LEAVES, BlockType.BUTTON, BlockType.SLAB, BlockType.PRESSURE_PLATE, BlockType.STAIRS,
+                            BlockType.TRAPDOOR, BlockType.DOOR, BlockType.CRAFTING_TABLE, BlockType.STRIPPED_LOG, BlockType.STRIPPED_WOOD)
+               .addItems(ItemType.LOG, ItemType.WOOD, ItemType.PLANKS, ItemType.FENCE, ItemType.FENCE_GATE,
+                            ItemType.LEAVES, ItemType.BUTTON, ItemType.SLAB, ItemType.PRESSURE_PLATE, ItemType.STAIRS,
+                            ItemType.TRAPDOOR, ItemType.DOOR, ItemType.CRAFTING_TABLE, ItemType.BOAT, ItemType.STRIPPED_LOG, ItemType.STRIPPED_WOOD)
+// Also add Blocks for another name "other_name"
+               .addBlock(BlockType.LEAVES, "other_name").addItem(ItemType.LEAVES, "other_name")
+// Add leaves that drop a particular sapling other than the default of the same name
+               .addLeavesWithSaplingOverride("other_name", "default_name").addItem(ItemType.LEAVES, "other_name")
+// Add a sapling with their ConfiguredFeatures (more details in the Saplings section)
+               .addSapling(<your ConfiguredFeature>).addItem(ItemType.SAPLING)
+
+```
+
+And then the magical part, generating those resources:
+
+```java
+Resource resource = RESOURCE_GENERATOR.generate(resourceBuilder);
+```
+
+### Resource
+
+Once you call generate() using the ResourceGenerator and ResourceBuilder, you get a Resource object as the output.  The Resource object simply gives you access to the Blocks and Items that were created for you, based on the Block/ItemType and the **name**:
+
+```java
+Resource resource = RESOURCE_GENERATOR.generate(resourceBuilder);
+
+Optional<Block> logBlock = resource.getBlock(BlockType.LOG, "default_name");
+Optional<Block> otherLogBlock = resource.getBlock(BlockType.LOG, "other_name");
+Optional<Item> logItem = resource.getItem(ItemType.LOG, "default_name");
+Optional<Block> planksBlock = resource.getBlock(BlockType.PLANKS, "default_name");
+```
+
+
+## Conclusion
+
+That's it!  That's all you need if you just want to add Blocks or Items to the game.  If you want to understand more on specific parts of the resource generation pipeline - such as where the resource files are and how they are generated - you can continue browsing through other pages on the right.
+
+For specific examples on certain Block or Item types, see the subsection on the right.
+
+This is still a WIP mod.  If there are certain blocks that you would like an API for, or other features that would help make your modding easier, please let me know by submitting a new [Issue](https://github.com/spoorn/SpoornPacks/issues/new/choose) or upvoting any existing ones, or create the pull request yourself!  If you find any bugs, please do the same.
