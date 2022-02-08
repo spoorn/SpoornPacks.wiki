@@ -1,6 +1,6 @@
 ## Overview
 
-This page will document all the relevant basic parts of SpoornPacks to help you get started on using the Java APIs. 
+This page will document all the relevant basic parts of SpoornPacks to help you get started on using the Java APIs.
 
 ### Gradle Setup
 
