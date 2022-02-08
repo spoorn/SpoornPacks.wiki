@@ -6,15 +6,15 @@ This page will document all the relevant basic parts of SpoornPacks to help you 
 
 There are 3 interfaces you will be working with:
 
-1. ResourceGenerator
-2. ResourceBuilder
-3. Resource
+1. [ResourceGenerator](https://github.com/spoorn/SpoornPacks/blob/main/src/main/java/org/spoorn/spoornpacks/core/generator/ResourceGenerator.java)
+2. [ResourceBuilder](https://github.com/spoorn/SpoornPacks/blob/main/src/main/java/org/spoorn/spoornpacks/api/ResourceBuilder.java)
+3. [Resource](https://github.com/spoorn/SpoornPacks/blob/main/src/main/java/org/spoorn/spoornpacks/api/Resource.java)
 
 ### ResourceGenerator
 
 This is a short Factory interface that takes in a **ResourceBuilder**, and outputs a **Resource**.  Each ResourceGenerator is tied to a single **namespace** or the **ModId**.  In most cases, you should only need one ResourceGenerator which you could statically initialize.
 
-A ResourceGenerator is created via the SpoornPacksRegistry factory:
+A ResourceGenerator is created via the [SpoornPacksRegistry](https://github.com/spoorn/SpoornPacks/blob/main/src/main/java/org/spoorn/spoornpacks/registry/SpoornPacksRegistry.java) factory:
 
 ```java
 private static ResourceGenerator RESOURCE_GENERATOR = SpoornPacksRegistry.registerResource("mymodid");
@@ -30,7 +30,7 @@ Resource resource = RESOURCE_GENERATOR.generate(resourceBuilder);
 
 ### ResourceBuilder
 
-The ResourceBuilder is how you add resources you want to generate, such as various Blocks and Items.  For the most part, APIs in ResourceBuilder will take in a **Type** (**BlockType** or **ItemType**) enum that helps the resource generator with generating the necessary files (e.g. BlockType.LOG, BlockType.PLANKS, ItemType.PLANKS, etc.).  Every block also needs a **name**, or **ID** that will be concatenated with the ResourceGenerator's namespace to create the resource's Identifier _(\<namespace\>:\<name + type\>)_ under the hood.  The name can be defined per API call as a parameter for granular control, or set during creation of the ResourceBuilder as a **_defaultName_** parameter.  A mod would typically have 1 or 2 ResourceBuilders per "name".
+The ResourceBuilder is how you add resources you want to generate, such as various Blocks and Items.  For the most part, APIs in ResourceBuilder will take in a **Type** ([**BlockType**](https://github.com/spoorn/SpoornPacks/blob/main/src/main/java/org/spoorn/spoornpacks/type/BlockType.java) or [**ItemType**](https://github.com/spoorn/SpoornPacks/blob/main/src/main/java/org/spoorn/spoornpacks/type/ItemType.java)) enum that helps the resource generator with generating the necessary files (e.g. BlockType.LOG, BlockType.PLANKS, ItemType.PLANKS, etc.).  Every block also needs a **name**, or **ID** that will be concatenated with the ResourceGenerator's namespace to create the resource's Identifier _(\<namespace\>:\<name + type\>)_ under the hood.  The name can be defined per API call as a parameter for granular control, or set during creation of the ResourceBuilder as a **_defaultName_** parameter.  A mod would typically have 1 or 2 ResourceBuilders per "name".
 
 ResourceBuilder is created using the ResourceFactory:
 
