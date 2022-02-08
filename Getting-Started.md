@@ -79,7 +79,7 @@ Optional<Block> planksBlock = resource.getBlock(BlockType.PLANKS, "default_name"
 
 ## Conclusion
 
-That's it!  That's all you need if you just want to add Blocks or Items to the game.  If you want to understand more on specific parts of the resource generation pipeline - such as where the resource files are and how they are generated - you can continue browsing through other pages on the right.
+That's it!  That's all you need if you just want to add Blocks or Items to the game using the default resource configurations that vanilla uses for the Block/Item types.  If you want to understand more on specific parts of the resource generation pipeline - such as where the resource files are and how they are generated - or how you could customize particular blocks, you can continue browsing through other pages on the right.
 
 For specific examples on certain Block or Item types, see the other sections on the right as well.
 
