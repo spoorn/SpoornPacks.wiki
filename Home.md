@@ -17,4 +17,6 @@ The library handles some of the annoyance and difficult tinkering with resource 
 * Some blocks such as Crafting Table or Boat have complex intricacies on how the block entities are created, rendered, and interacted with.  SpoornPacks will handle all that for you such that you can make a single method call and be done
 
 
+CurseForge page: https://www.curseforge.com/minecraft/mc-mods/spoornpacks
+
 Please note, this is very much a _**Work-In-Progress**_ still and some features may be missing for your use case.  If so, please submit an issue or a pull request and I'll get that added in the incoming releases.
