@@ -12,6 +12,7 @@ To get started with development, check out the [Getting Started](https://github.
 ## Features
 The library handles some of the annoyance and difficult tinkering with resource packs and files for you.
 * Auto generates all the resource files (i.e. `.json` files) for you under the `spoornpacks/` directory - though you don't need to deal with these resource files as the library will automatically inject them into the game
+* If you include .json files in your mod's `assets/` folder, it will take priority over spoornpacks
 * Automatically registers blocks and items in the Minecraft registries
 * Handles dependencies between blocks - such as Potted flower blocks depending on the sapling block, so when you register a sapling, it auto creates the flower pot for you without any work from your end
 * Some blocks such as Crafting Table or Boat have complex intricacies on how the block entities are created, rendered, and interacted with.  SpoornPacks will handle all that for you such that you can make a single method call and be done
@@ -19,4 +20,6 @@ The library handles some of the annoyance and difficult tinkering with resource 
 
 CurseForge page: https://www.curseforge.com/minecraft/mc-mods/spoornpacks
 
-Please note, this is very much a _**Work-In-Progress**_ still and some features may be missing for your use case.  If so, please submit an issue or a pull request and I'll get that added in the incoming releases.
+I use this library to generate resources for 2 of my other mods: https://www.curseforge.com/minecraft/mc-mods/spoornpacks/relations/dependents?filter-related-dependents=3
+
+If some features are missing for your use case, please submit an issue or a pull request and I'll get that added in the incoming releases.
